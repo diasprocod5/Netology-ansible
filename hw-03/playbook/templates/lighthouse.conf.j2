@@ -1,0 +1,11 @@
+server {
+    listen {{ lighthouse_port | default(80) }};
+    server_name {{ lighthouse_server_name | default('_') }};
+
+    root /var/www/lighthouse/lighthouse-master;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
